@@ -1,0 +1,3 @@
+alfa -> beta
+beta -> gamma
+gamma -> delta

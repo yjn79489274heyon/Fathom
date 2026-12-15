@@ -1,0 +1,49 @@
+# 图形界面.fthui — antarmuka peramban grafis swagambar Fathom.
+#
+# Dokumen yang sama bahasanya dengan 终端界面.fthui; ukuran di sini adalah
+# piksel karena target render-nya adalah jendela NSWindow, bukan sel terminal.
+
+palet {
+  dasar      rgb(4, 18, 28)
+  sel        rgb(8, 32, 43)
+  panel      rgb(6, 27, 40)
+  panel2     rgb(5, 23, 34)
+  garis      rgb(19, 53, 69)
+  dalam      rgb(8, 38, 52)
+  tinta      rgb(232, 247, 241)
+  aksen      rgb(242, 166, 90)
+  mint       rgb(127, 224, 195)
+  redup      rgb(126, 158, 170)
+  peringatan rgb(255, 126, 116)
+}
+
+layar layar judul "Fathom Atlas" lebar 1100 tinggi 720 latar dasar tinta tinta tepi 18 bantuan [
+    "BANTUAN · FATHOM ATLAS",
+    "",
+    "jalankan        eksekusi sumber di panel SUMBER",
+    "contoh N        muat contoh 1..4 (tanpa N: daftar)",
+    "bersihkan       kosongkan panel KELUARAN",
+    "bantuan         tampilkan bantuan ini",
+    "sunting         sunting sumber, akhiri dengan :akhir",
+    "tampilan        ganti PETA <-> DATA",
+    "keluar          keluar dari peramban",
+    "",
+    "Esc / Enter menutup bantuan.",
+    "Tanpa HTML, JS, CSS, Canvas, atau WebView."
+]
+{
+
+  bilah kepala peran judul glif "◈" judul "FATHOM ATLAS" subjudul "peramban graf · bahasa Indonesia" alamat "fathom://atlas/" tinggi 56 latar dasar
+  bilah alat peran alat tombol ["jalankan", "contoh", "tampilan", "bersihkan", "bantuan", "sunting", "keluar"] tinggi 36 latar dasar
+
+  kisi utama kolom [persen(24), isi(1), persen(27)] baris [isi(3), isi(2)] celah 14 latar dasar {
+    panel katalog peran katalog judul "KATALOG GRAF" glif "◈" aksi "contoh" latar panel pada (1, 1) rentangbaris 2
+    panel sumber peran sumber judul "SUMBER" glif "▤" aksi "sunting" latar panel2 pada (2, 1)
+    panel catatan peran catatan judul "KELUARAN" glif "▷" aksi "bersihkan" latar panel pada (2, 2)
+    panel peta peran peta judul "PETA GRAF" glif "⌖" aksi "tampilan" latar panel pada (3, 1)
+    panel sintaks peran sintaks judul "SINTAKS CEPAT" glif "⌘" latar panel2 pada (3, 2) keping ["graf", "jelajahi", "jalur", "cetak", "fungsi", "selama", "jika", "baca"] petunjuk ["graf g { a -> b }", "jelajahi dari a kedalaman 2", "jalur dari a ke b"]
+  }
+
+  bilah masukan peran masukan tinggi 32 latar dasar
+  bilah status peran status judul "fthui" aksi "jalankan · bantuan · sunting" tinggi 28 latar dalam
+}

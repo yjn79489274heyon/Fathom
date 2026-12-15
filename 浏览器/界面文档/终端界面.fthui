@@ -1,0 +1,54 @@
+# 终端界面.fthui — antarmuka terminal Fathom Atlas.
+#
+# Dokumen ini ditulis dalam bahasa antarmuka fthui, bukan dalam bahasa
+# pemrograman .fth. Ubah berkas ini lalu jalankan `./浏览器/可执行/fathom ui --ui ...`
+# untuk melihat tata letak baru tanpa membangun ulang biner.
+
+palet {
+  dasar      rgb(4, 18, 28)
+  tinta      rgb(232, 247, 241)
+  aksen      rgb(242, 166, 90)
+  mint       rgb(127, 224, 195)
+  redup      rgb(126, 158, 170)
+  peringatan rgb(255, 126, 116)
+  kepala     rgb(8, 38, 52)
+  berkas     rgb(6, 26, 39)
+  alamat     rgb(8, 34, 49)
+  status     rgb(8, 30, 43)
+  panel      rgb(7, 30, 44)
+  panel2     rgb(6, 26, 38)
+  catatan    rgb(5, 23, 34)
+}
+
+layar layar judul "Fathom Atlas" lebar 100 tinggi 32 latar dasar tinta tinta bantuan [
+    "BANTUAN FATHOM TUI",
+    "",
+    "jalankan        eksekusi sumber di panel SUMBER",
+    "contoh N        muat contoh 1..4 (tanpa N: daftar)",
+    "bersihkan       kosongkan panel KELUARAN",
+    "bantuan         tampilkan bantuan ini",
+    "sunting         sunting sumber, akhiri dengan :akhir",
+    "tampilan        ganti PETA <-> DATA",
+    "keluar          keluar dari peramban",
+    "",
+    "Di dalam sunting, tiap baris menjadi satu baris sumber.",
+    "Ketik :akhir pada baris tersendiri untuk selesai.",
+    "",
+    "Tanpa HTML, JS, CSS, Canvas, atau WebView.",
+    "Antarmuka dideklarasikan dalam fthui lalu digambar ke ANSI."
+]
+{
+
+  bilah kepala peran judul glif "◆" judul "FATHOM ATLAS — peramban graf terminal" aksi "tanpa HTML · JS · CSS" tinggi 1 latar kepala
+  bilah berkas peran berkas glif "▤" tinggi 1 latar berkas
+  bilah alamat peran alamat glif "⌂" alamat "fathom://atlas/" aksi "bantuan · sunting · keluar" tinggi 1 latar alamat
+
+  kisi papan kolom [persen(31), isi(1), persen(31)] baris [isi(1), persen(32)] celah 1 latar dasar {
+    panel katalog peran katalog judul "KATALOG GRAF" glif "◈" aksi "contoh" latar panel tinta tinta pada (1, 1) rentangbaris 2
+    panel sumber peran sumber judul "SUMBER" glif "▤" aksi "sunting" latar panel2 tinta tinta pada (2, 1)
+    panel peta peran peta judul "PETA GRAF" glif "⌖" aksi "tampilan" latar panel tinta tinta pada (3, 1)
+    panel catatan peran catatan judul "KELUARAN" glif "▷" aksi "bersihkan" latar catatan tinta tinta pada (2, 2) rentangkolkolom 2
+  }
+
+  bilah status peran status judul "fthui" tinggi 1 latar status
+}
